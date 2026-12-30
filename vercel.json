@@ -1,13 +1,12 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/Daily-Driver.html" }
-  ],
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
   ]

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Daily Driver — Solara Bay</title>
+  <meta name="theme-color" content="#140c24" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23140c24'/%3E%3Cpath fill='%23ff7b1e' d='M4 26l7-16h6l-7 16zm9 0 7-16h6l-7 16zm9 0 7-16h5l-7 16z'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="overlay2d" aria-hidden="true"></canvas>
+
+  <div id="home">
+    <div id="art"></div>
+    <main class="hero">
+      <div class="badgeTop">ISSUE #01 • COMIC EDITION</div>
+      <h1><span>DAILY</span><span class="accent">DRIVER</span></h1>
+      <div class="city">SOLARA BAY</div>
+      <div class="menu">
+        <button class="start comicBtn" data-do="drive">▶ START DRIVING</button>
+        <button class="comicBtn" data-do="garage">GARAGE</button>
+        <button class="comicBtn" data-do="jobs">JOBS</button>
+        <button class="comicBtn" data-do="events">EVENTS</button>
+      </div>
+    </main>
+    <footer>
+      <button class="comicChip" data-do="garage"><small>RIDE</small><b id="homeCar">Apex GT</b></button>
+      <button class="comicChip" data-do="weather"><small>SKY</small><b id="homeWeather">Golden dusk</b></button>
+      <button class="comicChip" data-do="help">CONTROLS</button>
+    </footer>
+    <nav>
+      <button class="iconBtn" data-do="mute" id="soundBtn" title="Sound (M)">🔊</button>
+      <button class="iconBtn" data-do="settings" title="Settings">⚙</button>
+    </nav>
+  </div>
+
+  <div id="hud" hidden>
+    <div class="upper">
+      <div class="leftCol">
+        <button class="comicPill" id="taskBtn" data-do="events"><small>FREE DRIVE</small><b id="taskText">Events</b></button>
+        <button class="comicPill" id="jobBtn" data-do="jobs">JOBS</button>
+      </div>
+      <div class="comicPill" id="heatBox" hidden>
+        <b id="stars"></b>
+        <div id="pursuitTxt"></div>
+        <div class="bar"><div id="escapeBar"></div></div>
+      </div>
+      <div class="rightCol">
+        <div class="comicPill cashPill" id="funds">$0</div>
+        <button class="iconBtn" data-do="garage" title="Garage (E)">🚗</button>
+        <button class="iconBtn" data-do="camera" title="Camera (C)">📷</button>
+        <button class="iconBtn" data-do="pause" title="Pause (P)">⏸</button>
+      </div>
+    </div>
+
+    <div id="dmgChip" class="comicPill" hidden><span>DMG</span><div class="bar"><div id="dmgBar"></div></div><b id="dmgPct">0%</b></div>
+    <div id="testPill" class="comicPill" hidden></div>
+    <div id="notice" class="comicToast"></div>
+    <button id="nearBtn" class="comicBtn" data-do="garage" hidden></button>
+
+    <button id="mapWrap" data-do="map" aria-label="City map">
+      <canvas id="mini" width="360" height="360"></canvas>
+      <b id="zoneLbl">SOLARA AVE</b>
+    </button>
+
+    <div id="meter">
+      <strong id="limitSign">60</strong>
+      <div class="speedCard">
+        <b id="km">0</b>
+        <span id="gear">D1</span>
+        <small>KM/H</small>
+        <div class="bar"><div id="rpmBar"></div></div>
+        <div id="clockLbl">18:24 • Golden dusk</div>
+      </div>
+    </div>
+
+    <div id="touch">
+      <div id="steerBtns">
+        <button class="tBtn" data-key="KeyA">◀</button>
+        <button class="tBtn" data-key="KeyD">▶</button>
+      </div>
+      <div id="steerSlider"><div class="rail"><div class="knob" id="steerKnob"></div></div></div>
+      <div class="pedals">
+        <div class="stacks">
+          <button class="tBtn sm" data-key="ShiftLeft">BOOST</button>
+          <button class="tBtn sm" data-key="Space">DRIFT</button>
+        </div>
+        <button class="tBtn brk" data-key="KeyS">BRAKE</button>
+        <button class="tBtn gas" data-key="KeyW">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" hidden>
+    <section id="panel" role="dialog" aria-modal="true"></section>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,28 +1,53 @@
-# Daily Driver — Solara Bay
+# Daily Driver — Solara Bay (Comic Edition)
 
-A self-contained 3D open-world coastal driving game running in a single HTML file with a custom zero-dependency WebGL1 GLSL shader engine, stylized Art Deco sunset visuals, asymmetric coastal city map, 950 vehicles, police pursuit AI, story contracts, taxi/patrol jobs, and synthesized audio & voices.
+An open-world 3D coastal driving game rewritten in **TypeScript + Three.js + Vite** with a crisp **comic-book cel-shaded art style**, bold inverted-hull ink outlines, Ben-Day halftone corners, manga speed lines, pop-art onomatopoeia (`POW!`, `SKRRT!`, `BOING!`), and an asymmetric coastal city.
 
 **Play Live:** https://daily-driver-ebon.vercel.app
 
 ## Highlights
-- **Asymmetric Coastal City (`Solara Bay`)**: 39-node, 68-segment connected road graph with curved oceanfront **Solara Corniche**, **Solara Diagonal**, **Grand Roundabout**, park lagoon, golden sandy beach, Marina Pier, and Solara Lighthouse.
-- **Custom WebGL1 GLSL Shaders**: Procedural noise, normal mapping, roughness map, ground-contact ambient occlusion, 3×3 PCF soft directional shadows, subsurface scattering (palm fronds/sand/clouds), live planar reflection FBO (ocean, lagoon, wet road puddles), dual-layer water caustics, Schlick Fresnel rim lighting, volumetric height fog with Mie scattering, emissive blue accents, Gaussian bloom, and ACES filmic tone mapping.
-- **Iconic Stylized Art Direction**: Violet→magenta→coral→gold sunset sky with striped retro sun, Art Deco indigo/plum/teal/coral architecture, warm amber windows, velvet-indigo asphalt, and vibrant cars.
-- **Full Open-World Gameplay**:
-  - **950 vehicles** across **19 dealerships** with favorites, sorting, paint swatches, 3-tier tuning, 30s test drive, and repair system.
-  - **4 races (+ duels)**, **8 taxi fares**, **police patrol duty**, and **12 story contracts** with cel-shaded cutscenes and synthesized voice syllables.
-  - **5-star pursuit AI** routing via Dijkstra over the road graph.
-  - **Controls**: `W A S D` / Arrows, `Space` handbrake, `Shift` sport, `C` camera, `E` garage, `T` weather, `Tab` map, `J` jobs, `G` events, plus Gamepad API and touch button/slider support.
-  - **Settings**: Shader presets (`Ultra`/`High`/`Balanced`/`Classic`), `Chaos mode` toggle, independent volume sliders (`Master`/`Engine`/`SFX`/`Voices`), and auto-weather/seasons.
+- **Comic-Book Three.js Rendering (`src/renderer.ts`)**:
+  - 3-band stepped `MeshToonMaterial` cel-shading with toggleable **inverted-hull ink outlines** (`BackSide`).
+  - Posterized sunset/night sky dome with a **striped retro comic sun**, twinkling stars, and ink-outlined puffy cumulus clouds.
+  - Stylized cartoon ocean water with stepped turquoise/cobalt waves, caustic glints, and crisp shoreline foam ribbons.
+  - Graphic comic window facades with diagonal glass glare streaks, lit amber/cyan rooms, and subtle halftone shading.
+  - 2D action overlay: Ben-Day halftone corner vignette, radial manga speed lines (>125 km/h), rain streaks, floating pop-art sound effects, and crew name badges.
+- **Asymmetric Coastal City (`src/world.ts`)**:
+  - 39-node, 68-segment connected road graph featuring curved oceanfront **Solara Corniche**, **Solara Diagonal**, **Grand Roundabout**, park lagoon, golden sandy beach, Marina Pier, and Solara Lighthouse with rotating beam.
+  - Clean coordinate bridge (`+X` east, `+Y` up, `+Z` north → Three.js `(x, y, -z)`) ensuring controls, ocean orientation, and minimap match 1:1.
+- **Full Open-World Gameplay (`src/sim.ts`, `src/catalog.ts`, `src/ui.ts`)**:
+  - **950 vehicles** across **19 dealerships** with live spinning 3D Three.js Garage preview, search, filters, favorites, paint swatches, 3-tier tuning, 30s test drive, and repair system.
+  - **4 race events (+ duels)**, **8 taxi fares**, **police patrol duty**, and **12 crew contracts** across Velvet Club, Night Owls, and Iron Coast.
+  - **5-star pursuit AI** using Dijkstra routing over the road graph, 64 m spatial-hash traffic AI, radar gantries, beach balls, and pedestrians.
+  - **Synthesized Web Audio (`src/audio.ts`)**: Dual-oscillator engine + EV inverter whine, gear-shift dips, siren, tire/rain hiss, velocity-scaled crashes, horn, and independent volume sliders.
+  - **Controls**: `W A S D` / Arrows, `Space` drift, `Shift` boost, `C` camera, `H` horn, `E` garage, `T` weather, `Tab` map, `J` jobs, `G` events, `P`/`Esc` pause, plus Gamepad API and mobile touch controls / steering slider.
+
+## Project Structure
+```text
+src/
+  main.ts      # Entry point & 90 Hz fixed-timestep loop
+  renderer.ts  # Three.js cel-shaded comic renderer & 3D Garage preview
+  sim.ts       # Driving physics, traffic AI, Dijkstra police, jobs & popups
+  world.ts     # Asymmetric Solara Bay road graph, buildings & props
+  catalog.ts   # 950-vehicle catalog across 19 makes & tuning stats
+  config.ts    # Economy constants, paint swatches & 6 comic sky palettes
+  audio.ts     # Procedural Web Audio synthesizer
+  save.ts      # localStorage persistence & schema migration
+  ui.ts        # Comic UI panels, Garage, Settings & minimap
+  styles.css   # Thick ink-bordered comic-panel styling
+public/
+  poster.webp  # Cover art
+legacy/
+  Daily-Driver.html  # Archived single-file WebGL1 build
+```
 
 ## Local Development
-No build step or server required — just double-click `Daily-Driver.html` in any modern browser, or serve locally:
 ```bash
-npx serve .
+npm install
+npm run dev
 ```
 
-## Deploy to Vercel
+## Production Build & Deploy
 ```bash
+npm run build
 npx vercel deploy --prod
 ```
-`vercel.json` automatically rewrites `/` to `/Daily-Driver.html`.
